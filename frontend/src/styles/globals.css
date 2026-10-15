@@ -1,0 +1,154 @@
+@import 'tailwindcss';
+
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/500.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/plus-jakarta-sans/800.css';
+
+/*
+ * Tasarım token'ları: semantik renkler CSS değişkeni dolaylamasıyla
+ * tanımlanır (--color-x: var(--x)) ki tek bir [data-theme] değişikliği
+ * tüm "bg-page", "text-text" vb. Tailwind utility'lerini anında güncellesin.
+ */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Yağmur Teknik marka lacivert'i — logodan örneklenen #00487e üzerine kurulu ölçek. */
+  --color-accent-50: #f0f8ff;
+  --color-accent-100: #d7edfe;
+  --color-accent-200: #b0dbfc;
+  --color-accent-300: #76c0f9;
+  --color-accent-400: #2da2fb;
+  --color-accent-500: #0079d6;
+  --color-accent-600: #00487e;
+  --color-accent-700: #003a66;
+  --color-accent-800: #002e52;
+  --color-accent-900: #00233d;
+
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-error: var(--error);
+  --color-error-bg: var(--error-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+
+  --radius-card: 1.25rem;
+  --shadow-soft: 0 1px 2px 0 rgb(0 0 0 / 0.04), 0 8px 20px -4px rgb(0 0 0 / 0.08);
+}
+
+:root {
+  --page: #f7fafb;
+  --surface: #ffffff;
+  --surface-hover: #f1f5f5;
+  --surface-sunken: #eef2f3;
+  --border: #e3e9ea;
+  --text: #0f1a1a;
+  --text-muted: #5b6b6c;
+  --text-subtle: #94a3a3;
+
+  --success: #16a34a;
+  --success-bg: #f0fdf4;
+  --warning: #b45309;
+  --warning-bg: #fffbeb;
+  --error: #e11d48;
+  --error-bg: #fff1f2;
+  --info: #2563eb;
+  --info-bg: #eff6ff;
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --page: #0a1414;
+  --surface: #101d1d;
+  --surface-hover: #162525;
+  --surface-sunken: #0d1919;
+  --border: #223434;
+  --text: #eef5f5;
+  --text-muted: #9db0b0;
+  --text-subtle: #6c8080;
+
+  --success: #4ade80;
+  --success-bg: #052e1a;
+  --warning: #fbbf24;
+  --warning-bg: #2c1a03;
+  --error: #fb7185;
+  --error-bg: #2c0a13;
+  --info: #60a5fa;
+  --info-bg: #0b1f38;
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-theme='dark']) {
+    --page: #0a1414;
+    --surface: #101d1d;
+    --surface-hover: #162525;
+    --surface-sunken: #0d1919;
+    --border: #223434;
+    --text: #eef5f5;
+    --text-muted: #9db0b0;
+    --text-subtle: #6c8080;
+
+    --success: #4ade80;
+    --success-bg: #052e1a;
+    --warning: #fbbf24;
+    --warning-bg: #2c1a03;
+    --error: #fb7185;
+    --error-bg: #2c0a13;
+    --info: #60a5fa;
+    --info-bg: #0b1f38;
+
+    color-scheme: dark;
+  }
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-accent-200);
+  color: var(--color-accent-900);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
